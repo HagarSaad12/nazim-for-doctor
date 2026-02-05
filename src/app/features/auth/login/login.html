@@ -1,0 +1,104 @@
+<div class="register-bg">
+    <div class="register-overlay"></div>
+    <div class="container">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-md-10">
+                <div class="card register-card glass-card shadow-lg border-0 d-flex flex-row flex-wrap overflow-hidden">
+                    <!-- الجزء الجانبي للصورة -->
+                    <div class="col-md-6 d-flex p-0">
+                        <div class="register-image w-100 h-100">
+                            <img src="/images/8.jpeg" alt="Doctor" />
+                        </div>
+                    </div>
+
+                    <!-- جزء الفورم -->
+                    <div class="col-md-6 register-form-section p-4">
+                        <!-- الشعار -->
+                        <div class="text-center mb-3">
+                            <div class="logo-circle mx-auto">
+                                <i class="bi bi-person-circle text-white fs-3"></i>
+                            </div>
+                        </div>
+
+                        <h3 class="text-center mb-2" style="color:#633c84;">
+                            مرحبًا بعودتك
+                        </h3>
+                        <p class="text-center mb-4" style="color:black; font-size: 0.9rem;">
+                            سجّل الدخول إلى حسابك
+                        </p>
+
+                        <form [formGroup]="loginForm" (ngSubmit)="loginSubmit()" class="p-2">
+                            <!-- اسم المستخدم -->
+                            <div class="mb-3 form-group">
+                                <label for="userName" class="form-label">اسم المستخدم</label>
+                                <input type="text" id="userName" formControlName="userName"
+                                    class="form-control form-input" [class.is-invalid]="usernameError" />
+                                @if (loginForm.get('userName')?.touched && loginForm.get('userName')?.invalid) {
+                                <div class="invalid-feedback">
+                                    @if (loginForm.get('userName')?.errors?.['required']) {
+                                    <div>اسم المستخدم مطلوب</div>
+                                    } @if (loginForm.get('userName')?.errors?.['pattern']) {
+                                    <div>
+                                        يجب أن يحتوي على حروف أو أرقام فقط (بدون مسافات أو رموز)
+                                    </div>
+                                    }
+                                </div>
+                                } @if (usernameError) {
+                                <div class="invalid-feedback">
+                                    {{ usernameError }}
+                                </div>
+                                }
+                            </div>
+
+                            <!-- كلمة المرور -->
+                            <div class="mb-3 form-group">
+                                <label for="password" class="form-label">كلمة المرور</label>
+                                <input type="password" id="password" formControlName="password"
+                                    class="form-control form-input"
+                                    [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" />
+                                @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+                                <div class="invalid-feedback">
+                                    @if (loginForm.get('password')?.errors?.['required']) {
+                                    <span>كلمة المرور مطلوبة</span>
+                                    } @if (loginForm.get('password')?.errors?.['minlength']) {
+                                    <span>يجب أن تكون 8 أحرف على الأقل</span>
+                                    } @if (loginForm.get('password')?.errors?.['pattern']) {
+                                    <span>يجب أن تحتوي على حرف كبير، رقم، ورمز خاص</span>
+                                    }
+                                </div>
+                                }
+                                @if (serverErrorMessage && loginForm.get('password')?.touched) {
+                                <div class="invalid-feedback d-block">
+                                    <span>{{serverErrorMessage}}</span>
+                                </div>
+                                }
+                            </div>
+
+                            <!-- نسيان كلمة المرور -->
+                            <div class="d-flex justify-content-end mb-3">
+                                <a [routerLink]="['/forgotPassword']" class="text-decoration-none"
+                                    style="color: #633c84;">هل نسيت كلمة المرور؟</a>
+                            </div>
+
+                            <!-- زر الدخول -->
+                            <button type="submit" class="btn gradient-button text-white w-100 py-3 border-0">
+                                تسجيل الدخول
+                            </button>
+                        </form>
+
+                        <!-- رابط التسجيل -->
+                        <p class="text-center mt-4">
+                            <span style="color: #6b7280;">ليس لديك حساب؟</span>
+                            <a class="text-decoration-none ms-1 fw-bold" routerLink="/Register"
+                                style="color: #633c84; transition: all 0.3s ease;"
+                                onmouseover="this.style.textShadow='0 0 8px rgba(147, 51, 234, 0.4)'"
+                                onmouseout="this.style.textShadow='none'">
+                                أنشئ حسابًا
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

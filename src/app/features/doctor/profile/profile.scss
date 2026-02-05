@@ -1,0 +1,182 @@
+:host {
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.profile-container {
+   max-width: 1100px; /* كبرنا العرض */
+  width: 100%;
+  margin: auto;
+  padding: 2rem;
+}
+
+.profile-header {
+  text-align: right;
+  margin-bottom: 1.5rem;
+}
+
+.profile-header h2 {
+  font-size: 1.6rem;
+  color: #633c84;
+}
+
+.profile-layout {
+  display: flex;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  flex-direction: row;
+}
+
+.image-section {
+  width: 50%;
+  background-color: #f9f6fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.image-blob {
+  background-image: url('/images/doctorprofile.jpg');
+  background-size: cover;
+  background-position: center;
+  border-radius: 50% 40% 60% 50% / 60% 40% 60% 50%;
+  width: 520px;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // overflow: hidden;
+  position: relative;
+}
+
+.doctor-image {
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.change-image-btn {
+  position: absolute;
+  bottom: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.icon-container {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.icon-container:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.icon-container i {
+  color: white;
+  font-size: 20px;
+}
+
+/* Pulse animation for attention */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.icon-container {
+  animation: pulse 2s infinite;
+}
+
+/* Remove animation after first interaction */
+.change-image-btn:active .icon-container,
+.change-image-btn:focus .icon-container {
+  animation: none;
+}
+
+.info-section {
+  width: 50%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.title {
+  color: #50296c;
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.username {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.7rem 0;
+  font-size: 1rem;
+  color: #444;
+}
+
+.icon {
+  font-size: 1.2rem;
+  color: #633c84;
+}
+
+.edit-btn {
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.5rem;
+  background-color: #633c84;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s ease;
+}
+
+.edit-btn:hover {
+  background-color: #50296c;
+}
+
+.loading-spinner,
+.error-message {
+  text-align: center;
+  padding: 3rem;
+}
+
+.spinner {
+  border: 4px solid #eee;
+  border-top: 4px solid #633c84;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
